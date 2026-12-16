@@ -85,6 +85,15 @@ We support End-to-End (E2E) testing using **Playwright**.
 
 See [TESTING.md](./TESTING.md) for detailed instructions on setting up and running tests.
 
+## 🔁 CI/CD
+
+Deployments run through GitHub Actions (`.github/workflows/main.yml`):
+
+- A push to `development` runs QA, deploys to the Forge **development** environment, then merges into `main`.
+- A push to `main` runs QA, tags a new version, deploys to the Forge **production** environment, and creates a GitHub release.
+
+The promotion step needs a `GH_PAT` secret with **Contents: Read and write** on this repository.
+
 ## 🛠 Tech Stack
 
 - **Platform**: Atlassian Forge (Custom UI)
