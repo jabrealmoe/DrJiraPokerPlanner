@@ -92,6 +92,8 @@ Deployments run through GitHub Actions (`.github/workflows/main.yml`):
 - A push to `development` runs QA, deploys to the Forge **development** environment, then merges into `main`.
 - A push to `main` runs QA, tags a new version, deploys to the Forge **production** environment, and creates a GitHub release.
 
+If the production deploy fails, the workflow automatically redeploys the previous version tag.
+
 The promotion step needs a `GH_PAT` secret with **Contents: Read and write** on this repository.
 
 ## 🛠 Tech Stack
